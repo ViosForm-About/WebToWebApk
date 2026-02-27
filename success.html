@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✅ Berhasil - Premium Store</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0a1929 0%, #0d2a47 50%, #0a1f38 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+      text-align: right;
+      direction: rtl;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 30% 20%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(100, 180, 255, 0.1) 0%, transparent 50%);
+      animation: successGlow 10s ease-in-out infinite;
+      z-index: -1;
+    }
+    @keyframes successGlow {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #00d4ff;
+      animation: confettiFall 5s ease-in-out infinite;
+      border-radius: 2px;
+      z-index: 0;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }    .container {
+      background: rgba(15, 35, 60, 0.97);
+      border: 2px solid rgba(0, 212, 255, 0.4);
+      border-radius: 24px;
+      padding: 2.5rem;
+      width: 95%;
+      max-width: 500px;
+      box-shadow: 
+        0 0 50px rgba(0, 212, 255, 0.4),
+        inset 0 0 35px rgba(100, 180, 255, 0.15);
+      backdrop-filter: blur(15px);
+      position: relative;
+      z-index: 10;
+      text-align: right;
+      direction: rtl;
+      animation: containerPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes containerPop {
+      0% { transform: scale(0.9) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .success-icon {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .success-icon::before {
+      content: '✅';
+      font-size: 4rem;
+      display: block;
+      animation: bounce 0.8s ease;
+      filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.6));
+    }
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    .success-icon::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,255,0.3) 0%, transparent 70%);
+      animation: ripple 2s infinite;
+      z-index: -1;
+    }    @keyframes ripple {
+      0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; }
+      100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+    }
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(45deg, #00d4ff, #64b3ff, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 25px rgba(0, 212, 255, 0.4);
+    }
+    .subtitle {
+      text-align: center;
+      color: rgba(200, 220, 255, 0.8);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+    .details-card {
+      background: rgba(25, 50, 85, 0.75);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.8rem;
+      border: 1px solid rgba(100, 180, 255, 0.3);
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      border-bottom: 1px dashed rgba(100, 180, 255, 0.2);
+      font-size: 0.95rem;
+      color: rgba(200, 220, 255, 0.95);
+    }
+    .detail-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .detail-row.label {
+      color: rgba(180, 200, 230, 0.85);
+      font-weight: 500;
+    }
+    .detail-row.value {
+      font-weight: 600;
+      color: #fff;
+    }
+    .code-section {
+      background: linear-gradient(135deg, rgba(0, 40, 80, 0.9), rgba(10, 30, 60, 0.95));
+      border: 2px solid rgba(0, 212, 255, 0.5);      border-radius: 18px;
+      padding: 1.8rem;
+      margin: 1.5rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .code-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #00d4ff, #64b3ff, #00d4ff, transparent);
+      animation: shine 3s infinite linear;
+    }
+    @keyframes shine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .code-label {
+      color: rgba(200, 220, 255, 0.85);
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .code-value {
+      font-family: 'Courier New', monospace;
+      font-size: 1.3rem;
+      font-weight: 700;
+      background: linear-gradient(45deg, #fff, #00d4ff, #fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      padding: 12px 20px;
+      background: rgba(0, 30, 60, 0.8);
+      border-radius: 10px;
+      border: 1px solid rgba(100, 180, 255, 0.3);
+      letter-spacing: 1px;
+      direction: ltr;
+      text-align: center;
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .copy-hint {
+      color: rgba(150, 180, 220, 0.7);
+      font-size: 0.8rem;      margin-top: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 1rem;
+    }
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: linear-gradient(45deg, #00d4ff, #64b3ff);
+      color: #0a1929;
+      box-shadow: 0 5px 25px rgba(0, 212, 255, 0.45);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 35px rgba(0, 212, 255, 0.65);
+    }
+    .btn-secondary {
+      background: rgba(25, 50, 85, 0.85);
+      color: rgba(200, 220, 255, 0.95);
+      border: 1px solid rgba(100, 180, 255, 0.4);
+    }
+    .btn-secondary:hover {
+      background: rgba(35, 65, 100, 0.95);
+      border-color: rgba(100, 180, 255, 0.7);
+      transform: translateX(3px);
+    }
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+    .note {
+      background: rgba(30, 60, 100, 0.6);      border-left: 3px solid #00d4ff;
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+      color: rgba(200, 220, 255, 0.9);
+      text-align: right;
+    }
+    @media (max-width: 480px) {
+      .container { padding: 2rem; }
+      h1 { font-size: 1.7rem; }
+      .code-value { font-size: 1.15rem; padding: 10px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Generate confetti -->
+  <script>
+    for (let i = 0; i < 30; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random() * 100 + '%';
+      confetti.style.animationDelay = Math.random() * 5 + 's';
+      confetti.style.animationDuration = (4 + Math.random() * 3) + 's';
+      confetti.style.background = ['#00d4ff', '#64b3ff', '#00ffcc', '#ff6b9d'][Math.floor(Math.random() * 4)];
+      document.body.appendChild(confetti);
+    }
+  </script>
+
+  <div class="container">
+    <div class="success-icon"></div>
+    
+    <h1>✅ PEMBELIAN BERHASIL!</h1>
+    <p class="subtitle">Terima kasih telah membeli produk premium</p>
+
+    <div class="details-card">
+      <div class="detail-row">
+        <span class="label">👤 Username</span>
+        <span class="value" id="displayUsername">@user</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">📦 Produk</span>
+        <span class="value" id="displayProduct">PREMIUM</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">💰 Pembayaran</span>
+        <span class="value" id="displayAmount">Rp 15.000</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">📅 Tanggal</span>        <span class="value" id="displayDate">-</span>
+      </div>
+    </div>
+
+    <div class="code-section">
+      <span class="code-label">🔑 Yours Code :</span>
+      <code class="code-value" id="purchaseCode">prem_XXXX_XXXX</code>
+      <p class="copy-hint">📋 Salin code di atas untuk aktivasi</p>
+    </div>
+
+    <div class="note">
+      💡 <strong>Simpan code ini baik-baik!</strong><br>
+      Code hanya bisa digunakan 1x dan tidak dapat dipulihkan jika hilang.
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-primary" id="copyBtn">
+        📋 Salin Code
+      </button>
+      <button class="btn btn-secondary" id="homeBtn">
+        🏠 Kembali ke Beranda
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Check session
+    const code = sessionStorage.getItem('purchase_code');
+    const orderData = JSON.parse(sessionStorage.getItem('selected_product'));
+    
+    if (!code || !orderData) {
+      window.location.href = 'index.html';
+    }
+
+    // Populate details
+    document.getElementById('displayUsername').textContent = '@' + orderData.username;
+    document.getElementById('displayProduct').textContent = orderData.name;
+    document.getElementById('displayAmount').textContent = 'Rp ' + parseInt(orderData.price).toLocaleString('id-ID');
+    document.getElementById('displayDate').textContent = new Date().toLocaleString('id-ID');
+    document.getElementById('purchaseCode').textContent = code;
+
+    // Copy code functionality
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        
+        const btn = document.getElementById('copyBtn');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '✅ Tersalin!';
+        btn.style.background = 'linear-gradient(45deg, #00c853, #00e676)';        
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.style.background = '';
+        }, 2000);
+      } catch (err) {
+        // Fallback untuk browser lama
+        const textArea = document.createElement('textarea');
+        textArea.value = code;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        
+        alert('✅ Code berhasil disalin!');
+      }
+    });
+
+    // Home button
+    document.getElementById('homeBtn').addEventListener('click', () => {
+      // Clear session
+      sessionStorage.removeItem('selected_product');
+      sessionStorage.removeItem('purchase_code');
+      sessionStorage.removeItem('transaction_ref');
+      
+      window.location.href = 'index.html';
+    });
+
+    // Auto-copy hint animation
+    setTimeout(() => {
+      const hint = document.querySelector('.copy-hint');
+      hint.style.animation = 'pulse 2s infinite';
+    }, 3000);
+
+    // 3D tilt effect
+    const container = document.querySelector('.container');
+    document.addEventListener('mousemove', (e) => {
+      const xAxis = (window.innerWidth / 2 - e.pageX) / 30;
+      const yAxis = (window.innerHeight / 2 - e.pageY) / 30;
+      container.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+    });
+    
+    document.addEventListener('mouseleave', () => {
+      container.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+  </script>
+</body>
+</html>

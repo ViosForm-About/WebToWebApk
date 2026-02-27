@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔐 Login - Premium Store</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0a1929 0%, #1a3a5c 50%, #0f2744 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      text-align: right;
+      direction: rtl;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(30,144,255,0.1) 0%, transparent 70%);
+      animation: pulse 8s ease-in-out infinite;
+      z-index: -1;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+    }
+    .particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(100, 200, 255, 0.6);
+      border-radius: 50%;
+      animation: float 15s infinite linear;
+      box-shadow: 0 0 10px rgba(100, 200, 255, 0.8);
+    }
+    @keyframes float {      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+    }
+    .container {
+      background: rgba(15, 35, 60, 0.95);
+      border: 2px solid rgba(100, 180, 255, 0.3);
+      border-radius: 20px;
+      padding: 2.5rem;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 
+        0 0 30px rgba(30, 144, 255, 0.3),
+        inset 0 0 20px rgba(100, 180, 255, 0.1);
+      backdrop-filter: blur(10px);
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      animation: cardFloat 6s ease-in-out infinite;
+      text-align: right;
+      direction: rtl;
+    }
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0) rotateX(2deg); }
+      50% { transform: translateY(-10px) rotateX(-2deg); }
+    }
+    .logo {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(45deg, #64b3ff, #00d4ff, #64b3ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 20px rgba(100, 180, 255, 0.5);
+      letter-spacing: 2px;
+      text-align: right;
+    }
+    .subtitle {
+      color: rgba(200, 220, 255, 0.7);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      text-align: right;
+    }
+    .input-group {
+      margin-bottom: 1.8rem;
+      text-align: right;
+    }
+    .input-group label {      display: block;
+      color: rgba(200, 220, 255, 0.9);
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      text-align: right;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(25, 50, 85, 0.8);
+      border: 1px solid rgba(100, 180, 255, 0.4);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      text-align: right;
+      direction: ltr;
+    }
+    .input-group input:focus {
+      outline: none;
+      border-color: #64b3ff;
+      box-shadow: 0 0 15px rgba(100, 180, 255, 0.4);
+      transform: translateX(3px);
+    }
+    .input-group input::placeholder {
+      color: rgba(150, 180, 220, 0.6);
+      text-align: right;
+    }
+    .hint {
+      color: rgba(150, 180, 220, 0.7);
+      font-size: 0.8rem;
+      margin-top: 0.4rem;
+      text-align: right;
+    }
+    .btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(45deg, #1e90ff, #00bfff);
+      border: none;
+      border-radius: 14px;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      direction: rtl;
+      box-shadow: 0 5px 20px rgba(30, 144, 255, 0.4);    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    .btn:hover::before {
+      left: 100%;
+    }
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 30px rgba(30, 144, 255, 0.6);
+    }
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+    .footer {
+      margin-top: 2rem;
+      color: rgba(150, 180, 220, 0.6);
+      font-size: 0.8rem;
+      text-align: center;
+      direction: rtl;
+    }
+    .glow {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(100,180,255,0.3) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: glowMove 10s infinite alternate;
+      z-index: -1;
+      filter: blur(20px);
+    }
+    .glow:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+    .glow:nth-child(2) { bottom: 15%; right: 10%; animation-delay: -5s; }
+    @keyframes glowMove {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(30px, -20px) scale(1.1); }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 2rem; margin: 1rem; }
+      .logo { font-size: 2rem; }
+    }
+  </style>
+</head><body>
+  <div class="particles" id="particles"></div>
+  <div class="glow"></div>
+  <div class="glow"></div>
+  
+  <div class="container">
+    <div class="logo">✨ PREMIUM STORE</div>
+    <p class="subtitle">Masukkan username Telegram Anda untuk melanjutkan ke halaman pembelian produk premium.</p>
+    
+    <div class="input-group">
+      <label for="username">Masukkan Username</label>
+      <input type="text" id="username" placeholder="Contoh: johndoe" autocomplete="username" autofocus>
+      <p class="hint">📱 Username Telegram (tanpa @)</p>
+    </div>
+    
+    <button class="btn" id="lanjutBtn">[ Lanjut ] →</button>
+    
+    <p class="footer">🔒 Data aman • Powered by AtlanticH2H</p>
+  </div>
+
+  <script>
+    // Generate particles
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 25; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 15 + 's';
+      particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+      particlesContainer.appendChild(particle);
+    }
+
+    // Handle login
+    document.getElementById('lanjutBtn').addEventListener('click', () => {
+      const username = document.getElementById('username').value.trim();
+      
+      if (!username) {
+        alert('⚠️ Masukkan username Telegram terlebih dahulu!');
+        return;
+      }
+      
+      if (username.length < 3) {
+        alert('⚠️ Username minimal 3 karakter!');
+        return;
+      }
+      
+      // Simpan ke sessionStorage
+      sessionStorage.setItem('tg_username', username);
+      
+      // Redirect dengan animasi      document.body.style.opacity = '0';
+      document.body.style.transition = 'opacity 0.4s ease';
+      
+      setTimeout(() => {
+        window.location.href = 'products.html';
+      }, 400);
+    });
+
+    // Enter key support
+    document.getElementById('username').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        document.getElementById('lanjutBtn').click();
+      }
+    });
+
+    // 3D tilt effect on container
+    const container = document.querySelector('.container');
+    document.addEventListener('mousemove', (e) => {
+      const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+      const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+      container.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+    });
+    
+    document.addEventListener('mouseleave', () => {
+      container.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+  </script>
+</body>
+</html>
